@@ -1,6 +1,12 @@
 from flask import Flask, render_template, request
 from catalogue import Catalogue
 
+from strategies.tris.tri_par_nom import TriParNom
+from strategies.tris.tri_par_prix import TriParPrix
+from strategies.tris.tri_par_popularite import TriParPopularite
+from strategies.affichages.affichage_compact import AffichageCompact
+from strategies.affichages.affichage_detaille import AffichageDetaille
+
 app = Flask(__name__)
 catalogue = Catalogue("data/catalogue.json")
 
