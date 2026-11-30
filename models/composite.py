@@ -1,12 +1,24 @@
+from abc import ABC
 from models.composant import Composant
-from abc import ABC, abstractmethod
 
-class Composite(Composant):
-    def __init__(self, nom: str):
-        super().__init__(nom)
-        self._enfants = list[Composant] = []
+class Composite(Composant, ABC):
+    def __init__(self, id, nom, description, prix, nb_ventes, image_url, rabais=0.0):
+        super().__init__(id, nom, description, prix, nb_ventes, image_url)
+        self.rabais = rabais
+        self._enfants: list[Composant] = []
 
-    def ajouter(self, composant: Composant):
-        self._enfants.append(composant)
+    @property
+    def enfants(self) -> list[Composant]:
+        return list(self._enfants)
 
-    
+    def ajouter(self, enfant: Composant) -> None:
+        self._enfants.append(enfant)
+
+    def prix_brut(self) -> float:
+        return sum(e.prix_brut() for e in self._enfants) * (1 - self.rabais)
+
+    def nb_items(self) -> int:
+        return sum(e.nb_items() for e in self._enfants)
+
+    def est_bundle(self) -> bool:
+        return True
