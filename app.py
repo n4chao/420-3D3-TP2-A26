@@ -40,14 +40,6 @@ def index():
         tri_actif=tri,
         affichage_actif=affichage,
     )
-    # produits = catalogue.afficher_produits(tri, affichage) # Ligne à ajuster après le refactoring
-
-    # return render_template(
-    #     "catalogue.html",
-    #     produits=produits,
-    #     tri_actif=tri,
-    #     affichage_actif=affichage,
-    # )
 
 
 @app.route("/produit/<int:id>")

@@ -9,10 +9,13 @@ class Composant(ABC):
         self.nb_ventes = nb_ventes
         self.image_url = image_url
 
+
+    # prix_brut est le prix exact que les Parents utilisent pour ajouter aux Enfants
     @abstractmethod
     def prix_brut(self) -> float:
         pass
 
+    # prix_total est le prix arondi qu'on voit sur le site
     def prix_total(self) -> float:
         return round(self.prix_brut(), 2)
 

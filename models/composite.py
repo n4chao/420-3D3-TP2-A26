@@ -14,6 +14,7 @@ class Composite(Composant, ABC):
     def ajouter(self, enfant: Composant) -> None:
         self._enfants.append(enfant)
 
+    # prix_brut est le prix exact que les Parents utilisent pour ajouter aux Enfants
     def prix_brut(self) -> float:
         return sum(e.prix_brut() for e in self._enfants) * (1 - self.rabais)
 
