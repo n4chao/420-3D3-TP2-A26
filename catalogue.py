@@ -1,10 +1,9 @@
 import json
-from models import ProduitNumerique, Bundle
 
-from strategies.strategie_tri import StrategieTri
-from strategies.strategie_affichage import StrategieAffichage
 from models.ProduitNumerique import ProduitNumerique
 from models.bundle import Bundle
+from strategies.strategie_tri import StrategieTri
+from strategies.strategie_affichage import StrategieAffichage
 
 class Catalogue:
 
