@@ -1,6 +1,6 @@
 import json
 
-from models.ProduitNumerique import ProduitNumerique
+from models.produitNumerique import ProduitNumerique
 from models.bundle import Bundle
 from strategies.strategie_tri import StrategieTri
 from strategies.strategie_affichage import StrategieAffichage

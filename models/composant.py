@@ -15,7 +15,7 @@ class Composant(ABC):
     def prix_brut(self) -> float:
         pass
 
-    # prix_total est le prix arondi, comme que le l'on voit sur le site
+    # prix_total est le prix arrondi, comme ce que l'on voit sur le site
     def prix_total(self) -> float:
         return round(self.prix_brut(), 2)
 
